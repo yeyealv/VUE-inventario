@@ -1,0 +1,11 @@
+body {
+    background-image: url("https://www.fiftysounds.com/images/graphics/white-low-poly-background-338.jpg");  
+    background-size: cover;
+    background-repeat: no-repeat
+}
+
+#app{
+    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNTiCBJJBoIVHyE9ZF3s1ibq0kbRIsMgSscw&s");  
+    background-size: cover;
+    background-repeat: no-repeat
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <center>
+    <meta charset="UTF-8">
+    <title>Punto de Venta - Equipo</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <strong><center>Inventario</center></strong>
+    </a>
+    <span class="navbar-text d-none d-md-block">
+      Oliva Zamora Yendiel De Jesus
+    </span>
+  </div>
+</nav>
+
+
+<div id="app" class="card">
+    <h1 style="color: rgb(67, 81, 76);">Datos de venta</h1>
+    <br>
+    <br>
+    <div class="inputs">
+        <input v-model="nuevoNombre" type="text" placeholder="Producto">
+        <input v-model.number="nuevoPrecio" type="number" placeholder="Precio ($)">
+        <input v-model.number="nuevaCantidad" type="number" placeholder="Cantidad">
+        <button @click="agregar">Agregar</button>
+    </div>
+    <br>
+    <br>
+    <div v-if="productos.length > 0">
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="(producto, i) in productos">
+                    <td>{{ producto.nombre }}</td>
+                    <td>${{ producto.precio.toFixed(2) }}</td>
+                    <td>{{ producto.cantidad }}</td>
+                    <td>${{ (producto.precio * producto.cantidad).toFixed(2) }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="totales">
+            <p>Unidades Totales: <strong>{{ totalUnidades }}</strong></p>
+            <p>Subtotal: <strong>${{ subtotalGeneral.toFixed(2) }}</strong></p>
+            <p>IVA (16%): <strong>${{ ivaGeneral.toFixed(2) }}</strong></p>
+            <div class="total-final">Total: <strong>${{ totalGeneral.toFixed(2) }}</strong></div>
+        </div>
+    </div>
+    <br>
+    <br>
+    <h2 v-if="productos.length === 0" style="color: red; text-align: center;"> El inventario está vacío.</h2>
+
+<div v-else>
+    </div>
+    <br>
+    <br>
+</div>
+</center>
+<script src="app.js"></script>
+</body>
+</html>
